@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compra y Ventas Jireh — Refrigeración Industrial</title>
+  <meta name="description" content="Neveras industriales remanufacturadas con garantía. Ahorra hasta 40% vs precio de nevera nueva. Enviamos a toda Colombia." />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ice: #e8f4fd;
+      --blue: #0a4fa3;
+      --blue-light: #1a6fcf;
+      --cold: #00b4d8;
+      --dark: #0a0f1e;
+      --text: #1a2235;
+      --muted: #6b7a99;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 40px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,180,216,0.15);
+    }
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      color: var(--blue);
+      letter-spacing: 1px;
+    }
+    .logo span { color: var(--cold); }
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-left: 32px;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--blue); }
+    .nav-cta {
+      background: var(--blue);
+      color: white !important;
+      padding: 10px 22px;
+      border-radius: 8px;
+      margin-left: 32px !important;
+    }
+    .nav-cta:hover { background: var(--blue-light) !important; color: white !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--dark) 0%, #0d2147 60%, #0a3470 100%);
+      display: flex; align-items: center;
+      padding: 100px 40px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(0,180,216,0.15) 0%, transparent 60%);
+    }
+    .hero::after {
+      content: '❄';
+      position: absolute;
+      font-size: 400px;
+      right: -60px; top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.04;
+      animation: spin 30s linear infinite;
+    }
+    @keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
+
+    .hero-content { max-width: 680px; position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,180,216,0.15);
+      border: 1px solid rgba(0,180,216,0.4);
+      color: var(--cold);
+      padding: 8px 16px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 500;
+      margin-bottom: 28px;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      color: white;
+      line-height: 1.0;
+      margin-bottom: 24px;
+      animation: fadeUp 0.6s ease 0.1s both;
+    }
+    .hero h1 span { color: var(--cold); }
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      animation: fadeUp 0.6s ease 0.2s both;
+    }
+    .hero-btns {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      animation: fadeUp 0.6s ease 0.3s both;
+    }
+    .btn-primary {
+      background: var(--cold);
+      color: var(--dark);
+      padding: 16px 32px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { background: #00d4f5; transform: translateY(-2px); }
+    .btn-secondary {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: white;
+      padding: 16px 32px;
+      border-radius: 10px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.18); }
+
+    .hero-stats {
+      display: flex; gap: 40px; margin-top: 60px; flex-wrap: wrap;
+      animation: fadeUp 0.6s ease 0.4s both;
+    }
+    .stat { border-left: 3px solid var(--cold); padding-left: 16px; }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.4rem; color: white; line-height: 1; }
+    .stat-label { font-size: 0.82rem; color: rgba(255,255,255,0.55); margin-top: 4px; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* BENEFICIOS */
+    .section { padding: 100px 40px; max-width: 1200px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--cold); margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--text); line-height: 1.1; margin-bottom: 16px;
+    }
+    .section-sub { color: var(--muted); font-size: 1.05rem; max-width: 540px; line-height: 1.7; }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px; margin-top: 60px;
+    }
+    .benefit-card {
+      background: var(--ice);
+      border-radius: 16px;
+      padding: 36px 32px;
+      border: 1px solid rgba(0,180,216,0.12);
+      transition: all 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .benefit-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--cold), var(--blue));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .benefit-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,180,216,0.1); }
+    .benefit-card:hover::before { transform: scaleX(1); }
+    .benefit-icon { font-size: 2.2rem; margin-bottom: 20px; }
+    .benefit-title { font-weight: 600; font-size: 1.05rem; margin-bottom: 10px; color: var(--text); }
+    .benefit-desc { color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+
+    /* PRODUCTOS */
+    .productos-section {
+      background: linear-gradient(180deg, #f0f8ff 0%, white 100%);
+      padding: 100px 0;
+    }
+    .productos-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+    .productos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px; margin-top: 60px;
+    }
+    .producto-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.07);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transition: all 0.3s;
+    }
+    .producto-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,100,200,0.12); }
+    .producto-img {
+      height: 180px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+    }
+    .p1 { background: linear-gradient(135deg, #e8f4fd, #bde8ff); }
+    .p2 { background: linear-gradient(135deg, #e8fdf4, #bdffd8); }
+    .p3 { background: linear-gradient(135deg, #fdf4e8, #ffe8bd); }
+    .p4 { background: linear-gradient(135deg, #f4e8fd, #e8bdff); }
+    .producto-info { padding: 24px; }
+    .producto-tipo {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--cold); margin-bottom: 8px;
+    }
+    .producto-nombre { font-weight: 600; font-size: 1.05rem; margin-bottom: 8px; }
+    .producto-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px; }
+    .producto-tag {
+      display: inline-block;
+      background: var(--ice); color: var(--blue);
+      padding: 4px 12px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 500;
+    }
+
+    /* PROCESO */
+    .proceso-section { padding: 100px 40px; background: var(--dark); }
+    .proceso-inner { max-width: 1200px; margin: 0 auto; }
+    .proceso-section .section-title { color: white; }
+    .proceso-section .section-sub { color: rgba(255,255,255,0.55); }
+    .proceso-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0; margin-top: 60px; position: relative;
+    }
+    .step {
+      text-align: center; padding: 32px 24px; position: relative;
+    }
+    .step-num {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, var(--cold), var(--blue));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem; color: white;
+      margin: 0 auto 20px;
+    }
+    .step-title { font-weight: 600; color: white; margin-bottom: 10px; }
+    .step-desc { color: rgba(255,255,255,0.5); font-size: 0.88rem; line-height: 1.6; }
+
+    /* COBERTURA */
+    .cobertura {
+      background: linear-gradient(135deg, var(--blue) 0%, #0d3a7a 100%);
+      padding: 80px 40px; text-align: center;
+    }
+    .cobertura h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 5vw, 4rem);
+      color: white; margin-bottom: 16px;
+    }
+    .cobertura p { color: rgba(255,255,255,0.75); font-size: 1.1rem; margin-bottom: 40px; }
+    .ciudades {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      justify-content: center; max-width: 800px; margin: 0 auto 48px;
+    }
+    .ciudad {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white; padding: 8px 18px; border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    /* CONTACTO */
+    .contacto-section { padding: 100px 40px; max-width: 1000px; margin: 0 auto; }
+    .contacto-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+      align-items: center;
+    }
+    .contacto-info h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 20px;
+    }
+    .contacto-info p { color: var(--muted); line-height: 1.7; margin-bottom: 32px; }
+    .contact-item {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 20px;
+    }
+    .contact-icon {
+      width: 44px; height: 44px;
+      background: var(--ice); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .contact-label { font-size: 0.78rem; color: var(--muted); }
+    .contact-value { font-weight: 600; color: var(--text); }
+
+    .whatsapp-btn {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: #25D366; color: white;
+      padding: 18px 36px; border-radius: 12px;
+      font-weight: 600; font-size: 1.05rem;
+      text-decoration: none;
+      box-shadow: 0 8px 30px rgba(37,211,102,0.35);
+      transition: all 0.2s; margin-top: 32px;
+    }
+    .whatsapp-btn:hover { background: #20b958; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(37,211,102,0.4); }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark); padding: 40px;
+      text-align: center; color: rgba(255,255,255,0.4);
+      font-size: 0.88rem;
+    }
+    footer strong { color: rgba(255,255,255,0.75); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      nav a:not(.nav-cta) { display: none; }
+      .hero { padding: 100px 20px 60px; }
+      .section { padding: 60px 20px; }
+      .contacto-grid { grid-template-columns: 1fr; gap: 40px; }
+      .proceso-section { padding: 60px 20px; }
+      .cobertura { padding: 60px 20px; }
+      .contacto-section { padding: 60px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Jireh <span>❄</span> Refrigeración</div>
+  <div>
+    <a href="#productos">Productos</a>
+    <a href="#proceso">Proceso</a>
+    <a href="#contacto">Contacto</a>
+    <a href="https://wa.me/573142969010" class="nav-cta">📱 WhatsApp</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🏆 Líderes en Refrigeración Industrial en Colombia</div>
+    <h1>Neveras Industriales <span>Remanufacturadas</span> con Garantía</h1>
+    <p>Equipos restaurados profesionalmente a precio hasta 40% menor que una nevera nueva. Calidad comprobada, garantía incluida y envíos a toda Colombia.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/573142969010?text=Hola!%20Vi%20su%20p%C3%A1gina%20y%20me%20interesa%20una%20nevera%20industrial" class="btn-primary">💬 Cotizar por WhatsApp</a>
+      <a href="#productos" class="btn-secondary">Ver Catálogo →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">40%</div>
+        <div class="stat-label">Ahorro vs nevera nueva</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Garantía incluida</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">32+</div>
+        <div class="stat-label">Ciudades con envío</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section style="padding: 100px 0; background: white;">
+  <div class="section" style="padding-top: 0; padding-bottom: 0;">
+    <div class="section-label">¿Por qué elegirnos?</div>
+    <h2 class="section-title">La mejor inversión para<br>tu negocio de frío</h2>
+    <p class="section-sub">No vendemos chatarra — vendemos neveras restauradas con estándares industriales y garantía real.</p>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">🔧</div>
+        <div class="benefit-title">Remanufactura Profesional</div>
+        <div class="benefit-desc">Cada nevera pasa por revisión completa: compresor, gas refrigerante, sellados y sistema eléctrico. Como nueva pero más barata.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">✅</div>
+        <div class="benefit-title">Garantía Incluida</div>
+        <div class="benefit-desc">Todas nuestras neveras incluyen garantía escrita. Si falla, respondemos. Sin letra pequeña, sin excusas.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">💰</div>
+        <div class="benefit-title">Hasta 40% Más Económico</div>
+        <div class="benefit-desc">Calidad industrial al precio justo. Tu negocio necesita refrigeración confiable, no agotar el presupuesto del mes.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🚚</div>
+        <div class="benefit-title">Envíos a Toda Colombia</div>
+        <div class="benefit-desc">Despachamos a más de 32 ciudades. Cotizamos el flete en menos de 1 hora y coordinamos la entrega directo a tu puerta.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🌡️</div>
+        <div class="benefit-title">Asesoría Técnica Gratis</div>
+        <div class="benefit-desc">Te decimos exactamente qué temperatura y qué tipo de nevera necesitas según tu negocio. Carnicerías, restaurantes, farmacias y más.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">⚡</div>
+        <div class="benefit-title">Atención Inmediata</div>
+        <div class="benefit-desc">Respondemos por WhatsApp en minutos. Cotización, fotos y especificaciones técnicas sin rodeos.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section class="productos-section" id="productos">
+  <div class="productos-inner">
+    <div class="section-label">Catálogo</div>
+    <h2 class="section-title">Equipos disponibles</h2>
+    <p class="section-sub">Stock rotativo. Consulta disponibilidad por WhatsApp para ver precios y fotos del equipo actual.</p>
+    <div class="productos-grid">
+      <div class="producto-card">
+        <div class="producto-img p1">🧊</div>
+        <div class="producto-info">
+          <div class="producto-tipo">Congelación</div>
+          <div class="producto-nombre">Nevera Horizontal</div>
+          <div class="producto-desc">Ideal para carnicerías y almacenes. Alcanza -18°C para conservación larga de carnes y mariscos.</div>
+          <span class="producto-tag">Carnicería · Fama · Almacén</span>
+        </div>
+      </div>
+      <div class="producto-card">
+        <div class="producto-img p2">🥩</div>
+        <div class="producto-info">
+          <div class="producto-tipo">Refrigeración</div>
+          <div class="producto-nombre">Vitrina Exhibidora</div>
+          <div class="producto-desc">Muestra tu producto con iluminación LED cálida que realza el color natural de la carne. 0°C a 4°C.</div>
+          <span class="producto-tag">Restaurante · Supermercado</span>
+        </div>
+      </div>
+      <div class="producto-card">
+        <div class="producto-img p3">🥤</div>
+        <div class="producto-info">
+          <div class="producto-tipo">Exhibición</div>
+          <div class="producto-nombre">Nevera Vertical</div>
+          <div class="producto-desc">Con puerta de vidrio para tiendas y misceláneas. El cliente ve el producto sin abrir la nevera.</div>
+          <span class="producto-tag">Tienda · Bebidas · Lácteos</span>
+        </div>
+      </div>
+      <div class="producto-card">
+        <div class="producto-img p4">💊</div>
+        <div class="producto-info">
+          <div class="producto-tipo">Farmacéutica</div>
+          <div class="producto-nombre">Nevera de Precisión</div>
+          <div class="producto-desc">Temperatura ultra estable 2°C a 8°C con display digital. Sin fluctuaciones que dañen medicamentos.</div>
+          <span class="producto-tag">Farmacia · Droguería · Clínica</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="proceso-section" id="proceso">
+  <div class="proceso-inner">
+    <div class="section-label" style="color: var(--cold);">¿Cómo funciona?</div>
+    <h2 class="section-title">Compra simple y segura</h2>
+    <p class="section-sub">Sin trámites complicados. De la consulta a la entrega en tu puerta.</p>
+    <div class="proceso-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-title">Nos escribes</div>
+        <div class="step-desc">Dinos qué tipo de negocio tienes y qué necesitas conservar. Te asesoramos sin costo.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-title">Recomienda el experto</div>
+        <div class="step-desc">Te mostramos fotos, precio y especificaciones del equipo ideal para tu negocio.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-title">Pagas y separas</div>
+        <div class="step-desc">Nequi, Daviplata, Bancolombia o efectivo. Reservamos el equipo inmediatamente.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-title">Te lo entregamos</div>
+        <div class="step-desc">Coordinamos el envío a tu ciudad. Llega asegurado directo a la puerta de tu negocio.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COBERTURA -->
+<section class="cobertura">
+  <h2>Enviamos a Toda Colombia 🇨🇴</h2>
+  <p>Más de 32 ciudades cubiertas. Si no ves la tuya, consúltanos.</p>
+  <div class="ciudades">
+    <span class="ciudad">Bogotá</span><span class="ciudad">Medellín</span>
+    <span class="ciudad">Cali</span><span class="ciudad">Barranquilla</span>
+    <span class="ciudad">Cartagena</span><span class="ciudad">Cúcuta</span>
+    <span class="ciudad">Bucaramanga</span><span class="ciudad">Pereira</span>
+    <span class="ciudad">Manizales</span><span class="ciudad">Ibagué</span>
+    <span class="ciudad">Santa Marta</span><span class="ciudad">Villavicencio</span>
+    <span class="ciudad">Pasto</span><span class="ciudad">Neiva</span>
+    <span class="ciudad">Armenia</span><span class="ciudad">Montería</span>
+    <span class="ciudad">Valledupar</span><span class="ciudad">Y más...</span>
+  </div>
+  <a href="https://wa.me/573142969010?text=Hola!%20Quiero%20saber%20si%20tienen%20env%C3%ADo%20a%20mi%20ciudad" class="btn-primary" style="background: white; color: var(--blue);">
+    💬 Consultar mi ciudad
+  </a>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto-section" id="contacto">
+  <div class="contacto-grid">
+    <div class="contacto-info">
+      <div class="section-label">Contacto</div>
+      <h2 class="section-title">¿Listo para cotizar?</h2>
+      <p>Respondemos en minutos. Dinos qué tipo de negocio tienes y te recomendamos la nevera ideal con precio y disponibilidad.</p>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div>
+          <div class="contact-label">WhatsApp / Llamadas</div>
+          <div class="contact-value">314 296 9010</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Ubicación</div>
+          <div class="contact-value">Bogotá, Colombia</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label">Atención</div>
+          <div class="contact-value">Lun – Sáb · 8am a 6pm</div>
+        </div>
+      </div>
+      <a href="https://wa.me/573142969010?text=Hola!%20Vi%20su%20p%C3%A1gina%20web%20y%20me%20interesa%20una%20nevera%20industrial%20para%20mi%20negocio" class="whatsapp-btn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Escribir por WhatsApp
+      </a>
+    </div>
+    <div>
+      <div style="background: linear-gradient(135deg, #e8f4fd, #bde8ff); border-radius: 24px; padding: 48px; text-align: center;">
+        <div style="font-size: 5rem; margin-bottom: 24px;">❄️</div>
+        <div style="font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--blue); margin-bottom: 12px;">Compra y Ventas Jireh</div>
+        <div style="color: var(--muted); font-size: 0.95rem; line-height: 1.7;">Refrigeración Industrial que<br>Impulsa tu Negocio al Éxito</div>
+        <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(0,180,216,0.2);">
+          <div style="font-size: 0.82rem; color: var(--muted); margin-bottom: 8px;">Síguenos en Facebook</div>
+          <a href="https://www.facebook.com/CompraVentasJireh" style="color: var(--blue); font-weight: 600; text-decoration: none; font-size: 0.9rem;">Compra y Ventas Jireh ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Compra y Ventas Jireh — Refrigeración Industrial</strong><br>
+  Bogotá, Colombia · 314 296 9010 · compraventasjireh.10<br><br>
+  © 2026 Compra y Ventas Jireh. Todos los derechos reservados.
+</footer>
+
+</body>
+</html>
